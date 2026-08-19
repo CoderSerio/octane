@@ -454,7 +454,10 @@ function readPaxSize(value, fallback) {
 	return size;
 }
 
-export function parseTarArchive(bytes, { select = () => false, limits = {} } = {}) {
+export function parseTarArchive(
+	bytes,
+	{ select = () => false, limits = {}, ignoreUnselected = false } = {},
+) {
 	if (!Buffer.isBuffer(bytes) && !(bytes instanceof Uint8Array)) {
 		throw new TypeError('Archive bytes must be a Buffer or Uint8Array');
 	}
@@ -517,6 +520,13 @@ export function parseTarArchive(bytes, { select = () => false, limits = {} } = {
 		const type =
 			typeFlag === '' || typeFlag === '0' ? 'file' : typeFlag === '5' ? 'directory' : 'link';
 		const entry = { path: entryPath, type, size };
+		// Repo-wide GitHub tarballs include bin stubs and other links outside the
+		// selected files. Skip those; selected links still fail as unsupported.
+		if (ignoreUnselected && type !== 'file' && type !== 'directory' && !select(entryPath, entry)) {
+			pendingPaxOverrides.clear();
+			offset = dataStart + Math.ceil(size / 512) * 512;
+			continue;
+		}
 		validateArchiveEntries([entry], limits);
 		entries.push(entry);
 		if (type === 'file' && select(entryPath, entry)) {

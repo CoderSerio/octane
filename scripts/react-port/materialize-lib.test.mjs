@@ -158,6 +158,32 @@ describe('archive extraction', () => {
 		]);
 		assert.throws(() => extractPristineFromArchive(lock, archive), /single top-level directory/);
 	});
+
+	test('ignores unselected repo-wide symlinks while extracting pinned files', () => {
+		const identity = fixtureIdentity({ repository: { subdirectory: 'packages/widget' } });
+		const lock = buildUpstreamLock({
+			identity,
+			license: { spdx: 'MIT', evidence: [], notices: [] },
+			treeEntries: fixtureTreeEntries(FIXTURE_SOURCES, 'packages/widget/'),
+			adaptedMappings: [{ fromRoot: 'tests', toRoot: 'tests/upstream' }],
+		});
+		const prefix = `mit-widget-${'a'.repeat(40)}/`;
+		const archive = buildTarGz([
+			[`${prefix}packages/widget/LICENSE`, FIXTURE_SOURCES.get('LICENSE')],
+			[`${prefix}packages/widget/src/index.js`, FIXTURE_SOURCES.get('src/index.js')],
+			[`${prefix}packages/widget/tests/index.test.js`, FIXTURE_SOURCES.get('tests/index.test.js')],
+			[`${prefix}bin/widget`, 'packages/widget/src/index.js', '2'],
+		]);
+		const extracted = extractPristineFromArchive(lock, archive);
+		assert.equal(extracted.files.size, 3);
+		assert.deepEqual(extracted.missing, []);
+		assert.deepEqual(extracted.mismatched, []);
+		assert.deepEqual(extracted.unexpected, []);
+		assert.equal(
+			extracted.files.get('src/index.js').toString('utf8'),
+			FIXTURE_SOURCES.get('src/index.js'),
+		);
+	});
 });
 
 describe('pristine tree verification', () => {

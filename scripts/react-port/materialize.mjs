@@ -23,6 +23,7 @@ import { validateBatchManifest } from './state-lib.mjs';
 
 const ARCHIVE_MAX_BYTES = 192 * 1024 * 1024;
 const BLOB_MAX_BYTES = 16 * 1024 * 1024;
+const DIFF_MAX_BYTES = 32 * 1024 * 1024;
 
 function usage() {
 	return `Usage: node scripts/react-port/materialize.mjs <command> [options]
@@ -235,7 +236,7 @@ function regenerateAdaptedTree(lock, packageDirectory, pristineDirectory, execFi
 			let bytes = readFileSync(path.join(pristineDirectory, ...sourcePath.split('/')));
 			if (existsSync(patchPath)) {
 				const scratchPath = writeTreeFile(scratch, targetPath, bytes);
-				execFile('git', ['apply', '--whitespace=nowarn', patchPath], {
+				execFile('git', ['-c', 'core.autocrlf=false', 'apply', '--whitespace=nowarn', patchPath], {
 					cwd: scratch,
 					encoding: 'utf8',
 				});
@@ -396,7 +397,7 @@ function unifiedDiff(targetPath, pristineBytes, adaptedBytes, execFile) {
 			output = execFile(
 				'git',
 				['-c', 'core.autocrlf=false', 'diff', '--no-index', '--', leftPath, rightPath],
-				{ encoding: 'utf8' },
+				{ encoding: 'utf8', maxBuffer: DIFF_MAX_BYTES },
 			);
 		} catch (error) {
 			// git diff exits 1 when the files differ; that is the expected path.

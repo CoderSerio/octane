@@ -477,6 +477,20 @@ describe('resolved evidence', () => {
 
 		const link = makeTarEntries([{ name: 'package/link', type: '2', value: 'target' }]);
 		assert.throws(() => parseTarArchive(link), /unsupported archive entry type/i);
+
+		const mixed = makeTarEntries([
+			{ name: 'package/a.js', value: 'export {};\n' },
+			{ name: 'package/link', type: '2', value: 'target' },
+		]);
+		const ignored = parseTarArchive(mixed, {
+			select: (entryPath) => entryPath === 'package/a.js',
+			ignoreUnselected: true,
+		});
+		assert.deepEqual([...ignored.files.keys()], ['package/a.js']);
+		assert.throws(
+			() => parseTarArchive(mixed, { select: () => true, ignoreUnselected: true }),
+			/unsupported archive entry type/i,
+		);
 	});
 
 	test('keeps file quotas independent from directory and metadata headers', () => {

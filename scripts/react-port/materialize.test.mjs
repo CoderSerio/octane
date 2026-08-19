@@ -6,6 +6,7 @@ import path from 'node:path';
 import { describe, test } from 'node:test';
 import {
 	FIXTURE_SOURCES,
+	buildTarGz,
 	fixtureArchive,
 	fixtureIdentity,
 	fixtureTreeEntries,
@@ -66,7 +67,7 @@ function writeBatchManifest(workRoot, batchId) {
 	writeFileSync(path.join(batchDirectory, 'manifest.json'), JSON.stringify(manifest));
 }
 
-async function runCli(argumentsList, { fetchImpl } = {}) {
+async function runCli(argumentsList, { fetchImpl, execFile } = {}) {
 	const stdout = [];
 	const stderr = [];
 	const originalStdout = process.stdout.write;
@@ -85,6 +86,7 @@ async function runCli(argumentsList, { fetchImpl } = {}) {
 		await main({
 			argumentsList,
 			fetchImpl: fetchImpl ?? fixtureFetch(),
+			...(execFile ? { execFile } : {}),
 			env: {},
 		});
 		return { exitCode: process.exitCode ?? 0, stdout: stdout.join(''), stderr: stderr.join('') };
@@ -93,6 +95,18 @@ async function runCli(argumentsList, { fetchImpl } = {}) {
 		process.stderr.write = originalStderr;
 		process.exitCode = originalExitCode;
 	}
+}
+
+function execFileWithGlobalGitConfig(globalConfigPath) {
+	return (file, fileArguments, executionOptions) =>
+		execFileSync(file, fileArguments, {
+			...executionOptions,
+			env: {
+				...process.env,
+				GIT_CONFIG_GLOBAL: globalConfigPath,
+				GIT_CONFIG_NOSYSTEM: '1',
+			},
+		});
 }
 
 function scenario() {
@@ -277,5 +291,78 @@ describe('materialize CLI lifecycle', () => {
 		const locked = await runCli(LOCK_ARGUMENTS(context));
 		assert.equal(locked.exitCode, 2);
 		assert.match(locked.stderr, /no approved source license/);
+	});
+
+	test('repo-wide archive symlinks keep the codeload fast path', async () => {
+		const context = scenario();
+		await runCli(LOCK_ARGUMENTS(context));
+		const prefix = `mit-widget-${'a'.repeat(40)}/`;
+		const fetchImpl = async (url) => {
+			const href = url.toString();
+			if (href.startsWith('https://codeload.github.com/')) {
+				return new Response(
+					buildTarGz([
+						...[...FIXTURE_SOURCES.entries()].map(([relativePath, content]) => [
+							`${prefix}${relativePath}`,
+							content,
+						]),
+						[`${prefix}bin/widget`, 'src/index.js', '2'],
+					]),
+				);
+			}
+			return fixtureFetch()(url);
+		};
+		const ran = await runCli(['run', '--package-dir', context.packageDirectory], { fetchImpl });
+		assert.equal(ran.exitCode, 0, ran.stderr);
+		const report = JSON.parse(ran.stdout);
+		assert.equal(report.blobFallbackCount, 0);
+		assert.equal(report.pristineFileCount, 3);
+	});
+
+	test('diff records an adaptation larger than Node default stdout buffer', async () => {
+		const large = `export const widget = '${'a'.repeat(1_200_000)}';\n`;
+		const sources = new Map(FIXTURE_SOURCES);
+		sources.set('tests/index.test.js', large);
+		const context = scenario();
+		const fetchImpl = fixtureFetch({ sources });
+		await runCli(LOCK_ARGUMENTS(context), { fetchImpl });
+		await runCli(['run', '--package-dir', context.packageDirectory], { fetchImpl });
+		const adaptedTest = path.join(context.packageDirectory, 'tests', 'upstream', 'index.test.js');
+		writeFileSync(adaptedTest, large.replace('widget', 'octane'));
+		const diffed = await runCli(['diff', '--package-dir', context.packageDirectory], { fetchImpl });
+		assert.equal(diffed.exitCode, 0, diffed.stderr);
+		const patch = readFileSync(
+			path.join(
+				context.packageDirectory,
+				'audit',
+				'upstream-patches',
+				'tests',
+				'upstream',
+				'index.test.js.patch',
+			),
+			'utf8',
+		);
+		assert.ok(patch.length > 1024 * 1024);
+		assert.match(patch, /octane/);
+	});
+
+	test('applied patches keep LF bytes when autocrlf is enabled globally', async () => {
+		const context = scenario();
+		const globalConfigPath = path.join(context.root, 'gitconfig-autocrlf');
+		writeFileSync(globalConfigPath, '[core]\n\tautocrlf = true\n');
+		const execFile = execFileWithGlobalGitConfig(globalConfigPath);
+		await runCli(LOCK_ARGUMENTS(context), { execFile });
+		await runCli(['run', '--package-dir', context.packageDirectory], { execFile });
+		const adaptedTest = path.join(context.packageDirectory, 'tests', 'upstream', 'index.test.js');
+		const adapted = readFileSync(adaptedTest, 'utf8').replace("'widget'", "'octane widget'");
+		writeFileSync(adaptedTest, adapted);
+		const diffed = await runCli(['diff', '--package-dir', context.packageDirectory], { execFile });
+		assert.equal(diffed.exitCode, 0, diffed.stderr);
+		rmSync(path.join(context.packageDirectory, 'tests'), { recursive: true });
+		const reran = await runCli(['run', '--package-dir', context.packageDirectory], { execFile });
+		assert.equal(reran.exitCode, 0, reran.stderr);
+		const restored = readFileSync(adaptedTest);
+		assert.equal(restored.includes(0x0d), false);
+		assert.equal(restored.toString('utf8'), adapted);
 	});
 });

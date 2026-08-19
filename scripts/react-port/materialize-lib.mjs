@@ -264,7 +264,9 @@ export function extractPristineFromArchive(lock, archiveBytes) {
 			return relativePath !== null && wanted.has(relativePath);
 		},
 		// The codeload archive spans the whole repository, not only the pinned
-		// subdirectory, so its entry limits are far above the lock's own caps.
+		// subdirectory, so unselected links must not abort extraction and the
+		// entry limits are far above the lock's own caps.
+		ignoreUnselected: true,
 		limits: {
 			maxDepth: 40,
 			maxFiles: 200_000,

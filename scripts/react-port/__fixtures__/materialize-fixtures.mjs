@@ -22,13 +22,13 @@ function tarHeader(name, size, typeflag) {
 
 export function buildTarGz(entries) {
 	const chunks = [];
-	for (const [name, content] of entries) {
+	for (const [name, content, typeflag] of entries) {
 		if (content === null) {
-			chunks.push(tarHeader(name, 0, '5'));
+			chunks.push(tarHeader(name, 0, typeflag ?? '5'));
 			continue;
 		}
 		const bytes = Buffer.from(content);
-		chunks.push(tarHeader(name, bytes.length, '0'), bytes);
+		chunks.push(tarHeader(name, bytes.length, typeflag ?? '0'), bytes);
 		const padding = (512 - (bytes.length % 512)) % 512;
 		if (padding > 0) chunks.push(Buffer.alloc(padding));
 	}
