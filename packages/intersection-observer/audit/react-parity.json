@@ -306,6 +306,41 @@
           "path": "scripts/react-parity/intersection-observer-runtime-inventory.mjs",
           "role": "support",
           "sha256": "405e1507c5b693e7c18bc647c0530520d00a07d2e0d54ea2416dd38db6b9116c"
+        },
+        {
+          "path": "packages/intersection-observer/audit/upstream.lock.json",
+          "role": "support",
+          "sha256": "3e042d0a1f05a3b996ebe8d859265e1d57aaed8f1592ebc3de2a33be4c8bfd81"
+        },
+        {
+          "path": "packages/intersection-observer/audit/upstream-patches/tests/upstream/InView.test.tsx.patch",
+          "role": "support",
+          "sha256": "0194a395c6d4acbceae496435fc00f5653877c8f72d6832eb42d4c620856f606"
+        },
+        {
+          "path": "packages/intersection-observer/audit/upstream-patches/tests/upstream/browser.test.tsx.patch",
+          "role": "support",
+          "sha256": "3ab14b1011b88a65ede057dee69006d33bd6aa5b8eb977ce0ea25cb257ba92b2"
+        },
+        {
+          "path": "packages/intersection-observer/audit/upstream-patches/tests/upstream/observe.test.ts.patch",
+          "role": "support",
+          "sha256": "9ce012dd23182ae3fbc16859350c7636b566466d5f0a332a225e8e8010e65ca0"
+        },
+        {
+          "path": "packages/intersection-observer/audit/upstream-patches/tests/upstream/setup.test.ts.patch",
+          "role": "support",
+          "sha256": "24e885a84582a6fad0b75c11267e704e6e1f367c03a545bb6a3406d70989faf0"
+        },
+        {
+          "path": "packages/intersection-observer/audit/upstream-patches/tests/upstream/useInView.test.tsx.patch",
+          "role": "support",
+          "sha256": "5298f1e8ece99b7df937b0e354096d0ceff9e01c5e1a0e8f6f7f6886bda2f4e0"
+        },
+        {
+          "path": "packages/intersection-observer/audit/upstream-patches/tests/upstream/useOnInView.test.tsx.patch",
+          "role": "support",
+          "sha256": "21ed878f8f7c84c2e7c3a65c6fd957186eac0ec59f1d3042e3e7e2730eec144a"
         }
       ]
     },
