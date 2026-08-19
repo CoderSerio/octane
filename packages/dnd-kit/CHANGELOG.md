@@ -1,5 +1,12 @@
 # @octanejs/dnd-kit
 
+## 0.1.37
+
+### Patch Changes
+
+- Updated dependencies [939c64d]
+  - octane@0.1.42
+
 ## 0.1.36
 
 ### Patch Changes

@@ -1,5 +1,13 @@
 # @octanejs/tanstack-form
 
+## 0.0.36
+
+### Patch Changes
+
+- Updated dependencies [939c64d]
+  - octane@0.1.42
+  - @octanejs/tanstack-store@0.0.36
+
 ## 0.0.35
 
 ### Patch Changes

@@ -1,5 +1,12 @@
 # @octanejs/motion
 
+## 0.1.41
+
+### Patch Changes
+
+- Updated dependencies [939c64d]
+  - octane@0.1.42
+
 ## 0.1.40
 
 ### Patch Changes

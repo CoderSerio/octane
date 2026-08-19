@@ -1,5 +1,12 @@
 # @octanejs/mantine-hooks
 
+## 0.1.23
+
+### Patch Changes
+
+- Updated dependencies [939c64d]
+  - octane@0.1.42
+
 ## 0.1.22
 
 ### Patch Changes

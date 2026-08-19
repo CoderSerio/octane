@@ -1,5 +1,12 @@
 # @octanejs/devtools
 
+## 0.0.30
+
+### Patch Changes
+
+- Updated dependencies [939c64d]
+  - octane@0.1.42
+
 ## 0.0.29
 
 ### Patch Changes

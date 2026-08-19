@@ -1,5 +1,12 @@
 # @octanejs/seo
 
+## 0.0.27
+
+### Patch Changes
+
+- Updated dependencies [939c64d]
+  - octane@0.1.42
+
 ## 0.0.26
 
 ### Patch Changes

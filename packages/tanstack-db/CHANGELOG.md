@@ -1,5 +1,12 @@
 # @octanejs/tanstack-db
 
+## 0.0.5
+
+### Patch Changes
+
+- Updated dependencies [939c64d]
+  - octane@0.1.42
+
 ## 0.0.4
 
 ### Patch Changes

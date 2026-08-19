@@ -1,5 +1,13 @@
 # @octanejs/tanstack-hotkeys
 
+## 0.0.31
+
+### Patch Changes
+
+- Updated dependencies [939c64d]
+  - octane@0.1.42
+  - @octanejs/tanstack-store@0.0.36
+
 ## 0.0.30
 
 ### Patch Changes

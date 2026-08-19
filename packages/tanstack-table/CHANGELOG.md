@@ -1,5 +1,13 @@
 # @octanejs/tanstack-table
 
+## 0.1.39
+
+### Patch Changes
+
+- Updated dependencies [939c64d]
+  - octane@0.1.42
+  - @octanejs/tanstack-store@0.0.36
+
 ## 0.1.38
 
 ### Patch Changes

@@ -1,5 +1,13 @@
 # @octanejs/radix
 
+## 0.1.41
+
+### Patch Changes
+
+- Updated dependencies [939c64d]
+  - octane@0.1.42
+  - @octanejs/floating-ui@0.1.41
+
 ## 0.1.40
 
 ### Patch Changes

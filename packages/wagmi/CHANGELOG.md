@@ -1,5 +1,13 @@
 # @octanejs/wagmi
 
+## 0.0.22
+
+### Patch Changes
+
+- Updated dependencies [939c64d]
+  - octane@0.1.42
+  - @octanejs/tanstack-query@0.1.41
+
 ## 0.0.21
 
 ### Patch Changes

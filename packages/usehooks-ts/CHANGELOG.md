@@ -1,5 +1,12 @@
 # @octanejs/usehooks-ts
 
+## 0.0.23
+
+### Patch Changes
+
+- Updated dependencies [939c64d]
+  - octane@0.1.42
+
 ## 0.0.22
 
 ### Patch Changes

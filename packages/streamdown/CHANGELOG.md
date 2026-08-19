@@ -1,5 +1,12 @@
 # @octanejs/streamdown
 
+## 0.1.21
+
+### Patch Changes
+
+- Updated dependencies [939c64d]
+  - octane@0.1.42
+
 ## 0.1.20
 
 ### Patch Changes

@@ -1,5 +1,13 @@
 # @octanejs/vaul
 
+## 0.0.8
+
+### Patch Changes
+
+- Updated dependencies [939c64d]
+  - octane@0.1.42
+  - @octanejs/radix@0.1.41
+
 ## 0.0.7
 
 ### Patch Changes

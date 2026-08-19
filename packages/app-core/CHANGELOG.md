@@ -1,5 +1,12 @@
 # @octanejs/app-core
 
+## 0.0.38
+
+### Patch Changes
+
+- Updated dependencies [939c64d]
+  - octane@0.1.42
+
 ## 0.0.37
 
 ### Patch Changes

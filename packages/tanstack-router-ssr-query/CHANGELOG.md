@@ -1,5 +1,14 @@
 # @octanejs/tanstack-router-ssr-query
 
+## 0.0.31
+
+### Patch Changes
+
+- Updated dependencies [939c64d]
+  - octane@0.1.42
+  - @octanejs/tanstack-query@0.1.41
+  - @octanejs/tanstack-router@0.1.41
+
 ## 0.0.30
 
 ### Patch Changes

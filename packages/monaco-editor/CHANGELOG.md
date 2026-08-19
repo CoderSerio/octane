@@ -1,5 +1,12 @@
 # @octanejs/monaco-editor
 
+## 0.0.10
+
+### Patch Changes
+
+- Updated dependencies [939c64d]
+  - octane@0.1.42
+
 ## 0.0.9
 
 ### Patch Changes

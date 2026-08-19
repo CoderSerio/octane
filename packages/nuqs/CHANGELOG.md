@@ -1,5 +1,12 @@
 # @octanejs/nuqs
 
+## 0.1.31
+
+### Patch Changes
+
+- Updated dependencies [939c64d]
+  - octane@0.1.42
+
 ## 0.1.30
 
 ### Patch Changes
